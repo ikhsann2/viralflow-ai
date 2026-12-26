@@ -1,0 +1,5 @@
+import { KIND_LABEL, PLANS, rupiah, type Kind, type Plan } from "@/lib/plans";
+export function Pricing({ action, current }: { action: (p: Plan) => React.ReactNode; current?: string }) {
+  return <div className="panel grid divide-line max-md:divide-y md:grid-cols-3 md:divide-x">{Object.values(PLANS).map((p) => <div key={p.id} className="flex flex-col p-6"><div className="flex items-center justify-between"><h3 className="text-lg font-bold">{p.name}</h3>{current === p.id && <span className="chip bg-volt-soft text-brand">Paket Anda</span>}</div><p className="mt-3 text-3xl font-extrabold tracking-tight">{rupiah(p.price)}<span className="text-base font-medium text-mute"> {p.price ? "per 30 hari" : "selamanya"}</span></p><p className="mt-2 text-sm text-mute">{p.blurb}</p>
+    <ul className="my-5 flex-1 space-y-2 text-[15px]">{(Object.keys(p.limits) as Kind[]).map((k) => <li key={k}><b>{p.limits[k].toLocaleString("id-ID")}</b> {KIND_LABEL[k].toLowerCase()} per bulan</li>)}<li>Unggah sampai <b>{p.uploadMB >= 1000 ? `${p.uploadMB / 1000} GB` : `${p.uploadMB} MB`}</b>, {p.uploadMinutes} menit</li><li>Hasil video <b>{p.maxHeight}p</b></li></ul>{action(p)}</div>)}</div>;
+}

@@ -1,0 +1,15 @@
+import { requireUser } from "@/lib/auth";
+import { capabilities } from "@/lib/settings";
+import { Choice, KeyForm } from "@/components/editors";
+import { Head } from "@/components/ui";
+export const metadata = { title: "AI Settings" };
+const A = ({ h, children }: { h: string; children: React.ReactNode }) => <a className="font-semibold text-volt" href={h} target="_blank" rel="noreferrer">{children}</a>;
+export default async function P() {
+  const u = await requireUser(), c = await capabilities();
+  if (u.role !== "admin") { const st: [string, boolean][] = [["AI untuk riset, ide, dan revisi", c.ai], ["Transkripsi dan subtitle", c.stt], ["Data YouTube", c.youtube]]; return <><Head title="AI Settings" text="Layanan AI diatur oleh pemilik aplikasi." /><ul className="panel max-w-xl divide-y divide-line">{st.map(([l, o]) => <li key={l} className="flex justify-between px-5 py-4"><span>{l}</span><b className={o ? "text-good" : "text-mute"}>{o ? "Aktif" : "Belum terhubung"}</b></li>)}</ul></>; }
+  return <><Head title="AI Settings" text="Key disimpan terenkripsi di server dan tidak pernah dikirim ke browser." /><div className="grid max-w-3xl gap-6">
+    <section className="panel p-5"><h2 className="mb-1 text-lg font-bold">Model AI</h2><p className="mb-3 text-sm text-mute">Dipakai untuk analisis riset, ide, hook, pemilihan potongan, dan revisi.</p><div className="mb-6"><Choice field="ai_provider" value={c.provider} options={[["gemini", "Gemini, ada kuota gratis"], ["anthropic", "Claude, berbayar"]]} /></div>
+      <KeyForm field="gemini_key" label="Gemini API key" has={c.has.gemini_key} help={<>Buat di <A h="https://aistudio.google.com/apikey">Google AI Studio</A>. Pada kuota gratis, Google memakai isi permintaan untuk mengembangkan produknya, jadi jangan masukkan data rahasia.</>} /><KeyForm field="anthropic_key" label="Claude API key" has={c.has.anthropic_key} help={<>Buat di <A h="https://platform.claude.com">Claude Console</A>. Dikenakan biaya sesuai pemakaian.</>} /></section>
+    <section className="panel p-5"><h2 className="mb-4 text-lg font-bold">Layanan pendukung</h2><KeyForm field="stt_key" label="Transkripsi (Groq Whisper)" has={c.has.stt_key} help={<>Untuk subtitle dan pemilihan potongan otomatis. Buat key di <A h="https://console.groq.com/keys">Groq Console</A>, yang menyediakan paket gratis.</>} /><KeyForm field="youtube_key" label="YouTube Data API" has={c.has.youtube_key} help={<>Menambahkan views dan likes asli ke riset. Aktifkan di <A h="https://console.cloud.google.com/apis/library/youtube.googleapis.com">Google Cloud Console</A>.</>} /></section>
+    <section className="panel p-5"><h2 className="mb-4 text-lg font-bold">Pembayaran</h2><KeyForm field="midtrans_key" label="Midtrans server key" has={c.has.midtrans_key} help={<>Untuk menerima pembayaran paket bulanan. Ambil di <A h="https://dashboard.midtrans.com">dashboard Midtrans</A>, lalu isi Payment Notification URL dengan alamat aplikasi diikuti /api/billing/notify.</>} /><Choice field="midtrans_mode" value={c.midtransMode} options={[["sandbox", "Sandbox (uji coba)"], ["production", "Production"]]} /></section></div></>;
+}

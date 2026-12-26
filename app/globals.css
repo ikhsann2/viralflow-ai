@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #0b1b45; --color-navy-2: #15295f; --color-ink: #101a33; --color-mute: #59647d; --color-line: #dfe4ee;
+  --color-wash: #f4f6fa; --color-brand: #17347f; --color-volt: #1f6bff; --color-volt-soft: #e6eeff; --color-mark: #ffd60a;
+  --color-good: #0b7a4b; --color-bad: #b3261e; --color-warn: #8a5a00;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+body { background: var(--color-wash); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-volt) 55%, transparent); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+@layer components {
+  .btn { @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-main { @apply bg-volt text-white hover:bg-[#0f56e0]; }
+  .btn-line { @apply border border-line bg-white text-ink hover:border-[#b9c4da] hover:bg-wash; }
+  .btn-bare { @apply px-2 text-mute hover:text-ink; }
+  .btn-bad { @apply px-2 text-bad hover:bg-red-50; }
+  .panel { @apply rounded-2xl border border-line bg-white; }
+  .field { @apply block w-full rounded-lg border border-[#c9d1e0] bg-white px-3 py-2 text-[15px] text-ink placeholder:text-[#8b95aa] focus:border-volt focus:outline-none focus:ring-3 focus:ring-volt/20; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .chip { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold; }
+}
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.sweep { animation: sweep 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }

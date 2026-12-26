@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { dur } from "@/lib/format";
+export const VSTATUS: Record<string, string> = { queued: "Menunggu giliran", rendering: "Sedang dirender", failed: "Gagal dirender", ready: "" };
+export function VideoGrid({ videos }: { videos: any[] }) {
+  return <ul className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 lg:grid-cols-5">{videos.map((v) => <li key={v.id}><Link href={`/studio/${v.id}`} className="group block"><div className="relative aspect-[9/16] overflow-hidden rounded-xl bg-navy">{v.thumb ? <img src={`/api/files/thumb/${v.id}?v=${v.version}`} alt="" loading="lazy" className="size-full object-contain" /> : <div className="grid size-full place-items-center px-3 text-center text-sm text-[#c6d0ea]">{VSTATUS[v.status]}</div>}{v.thumb && v.status !== "ready" && <span className="absolute inset-x-0 bottom-0 bg-navy/90 px-2 py-1.5 text-center text-xs text-white">{VSTATUS[v.status]}</span>}{v.status === "ready" && <span className="absolute bottom-2 right-2 rounded bg-black/70 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-white">{dur(v.duration)}</span>}</div><p className="mt-2 line-clamp-2 font-semibold leading-snug group-hover:text-volt">{v.title}</p><p className="text-sm text-mute">{v.score !== null ? `Skor ${v.score}` : v.settings.kind === "text" ? "Video animasi" : "Potongan video"}</p></Link></li>)}</ul>;
+}

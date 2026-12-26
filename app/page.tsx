@@ -1,0 +1,16 @@
+import Link from "next/link";
+import { Logo } from "@/components/ui";
+import { HeroFrame } from "@/components/hero";
+import { Pricing } from "@/components/pricing";
+import { currentUser } from "@/lib/auth";
+import { capabilities } from "@/lib/settings";
+export const dynamic = "force-dynamic";
+const STEPS = [["Riset", "Agent membaca Google Trends, berita, dan YouTube. Setiap temuan disertai sumber dan tanggalnya."], ["Ide dan hook", "Tiap ide datang lengkap dengan lima pilihan hook, script, storyboard, caption, dan hashtag."], ["Video", "Unggah rekaman untuk dipotong otomatis, atau buat video animasi bernarasi langsung dari ide."], ["Persetujuan", "Hasilnya masuk kalender. Tidak ada yang dijadwalkan sebelum Anda setujui."]];
+export default async function Home() {
+  const [u, c] = await Promise.all([currentUser(), capabilities()]);
+  return <div className="bg-white"><header className="mx-auto flex max-w-[1120px] items-center justify-between px-5 py-5"><Logo /><nav className="flex items-center gap-1">{u ? <Link className="btn btn-main" href="/dashboard">Buka dashboard</Link> : <><Link className="btn btn-bare" href="/login">Masuk</Link><Link className="btn btn-main" href="/register">Daftar gratis</Link></>}</nav></header>
+    <main><section className="mx-auto grid max-w-[1120px] items-center gap-12 px-5 pb-20 pt-8 md:grid-cols-[1.25fr_1fr] md:pt-14"><div><h1 className="text-[clamp(2.4rem,6vw,4.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-navy">Dari satu tema sampai video siap posting</h1><p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-mute">ViralFlow AI meriset tren, menulis ide, dan mengedit video vertikal untuk TikTok dan Instagram. Anda memilih, merevisi, lalu menyetujui.</p><div className="mt-8 flex flex-wrap gap-3"><Link className="btn btn-main min-h-12 px-6 text-base" href={u ? "/dashboard" : "/register"}>{u ? "Buka dashboard" : "Mulai gratis"}</Link><a className="btn btn-line min-h-12 px-6 text-base" href="#harga">Lihat paket</a></div></div><HeroFrame /></section>
+      <section className="bg-navy text-white"><div className="mx-auto max-w-[1120px] px-5 py-16"><h2 className="max-w-[22ch] text-3xl font-bold">Yang dikerjakan agent, dan kapan giliran Anda</h2><ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{STEPS.map(([t, d], i) => <li key={t} className={`border-t-4 pt-4 ${i === 3 ? "border-mark" : "border-volt"}`}><h3 className="text-lg font-bold">{t}</h3><p className="mt-2 text-[15px] leading-relaxed text-[#c6d0ea]">{d}</p></li>)}</ol></div></section>
+      <section id="harga" className="bg-wash"><div className="mx-auto max-w-[1120px] px-5 py-16"><h2 className="text-3xl font-bold">Gratis dulu, bayar kalau butuh lebih banyak</h2><p className="mb-8 mt-3 max-w-[60ch] text-mute">Paket berbayar aktif 30 hari per pembayaran dan tidak diperpanjang otomatis.</p><Pricing action={(p) => <Link className={`btn ${p.id === "creator" ? "btn-main" : "btn-line"}`} href={u ? "/billing" : "/register"}>{p.price ? (c.payments ? `Pilih ${p.name}` : "Mulai dari paket gratis") : "Mulai gratis"}</Link>} /></div></section></main>
+    <footer className="mx-auto max-w-[1120px] px-5 py-8 text-sm text-mute">Skor potensi adalah estimasi AI, bukan jaminan viral.</footer></div>;
+}

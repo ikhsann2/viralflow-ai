@@ -1,0 +1,11 @@
+node_modules
+.next
+data
+hasil-video
+.env*
+!.env.example
+*.key
+*.pem
+*.log
+*.tsbuildinfo
+next-env.d.ts

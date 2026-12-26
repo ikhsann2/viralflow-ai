@@ -1,0 +1,2 @@
+"use client";
+export default function E({ reset }: { error: Error; reset: () => void }) { return <main className="grid min-h-[60vh] place-items-center p-6 text-center"><div><h1 className="text-2xl font-bold">Halaman ini gagal dimuat</h1><p className="mt-2 text-mute">Coba muat ulang. Detailnya tercatat di log server.</p><button className="btn btn-main mt-5" onClick={reset}>Muat ulang</button></div></main>; }
